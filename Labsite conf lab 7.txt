@@ -1,0 +1,19 @@
+server {
+listen 127.0.0.1:443 ssl;
+server_name localhost;
+
+ssl_certificate C:/path/to/certificate.crt;
+ssl_certificate_key C:/path/to/privatekey.key;
+
+location / {
+proxy_pass http://127.0.0.1:8000/;
+}
+}
+
+server {
+listen 10.155.86.8:80;
+server_name 10.155.86.8;
+location / {
+proxy_pass http://127.0.0.1:8001/;
+}
+}
