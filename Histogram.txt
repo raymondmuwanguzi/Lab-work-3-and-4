@@ -1,0 +1,55 @@
+import numpy as np
+import matplotlib.pyplot as plt
+from scipy.stats import norm
+
+Initial sample data (Variant 1B)
+data = np.array([
+12.22, 12.45, 17.02, -4.75, -0.61, 12.71, 16.00, 0.12,
+6.84, 0.88, 8.04, 15.95, 13.61, 0.18, -2.93, 15.65,
+18.14, 0.43, 8.44, -9.23, 8.85, 14.91, 15.48, -2.13,
+0.91, 3.13, 6.03, 16.43, 6.73, 18.06, -3.74, -1.80,
+14.18, 11.57, 15.72, 0.88, 7.10, 15.14, 14.57, 2.82,
+7.69, 6.51, 8.39, 11.41, 8.10, 3.26, -4.24, 8.05,
+2.70, 2.75
+])
+
+Calculate sample parameters
+n = len(data)
+mean = np.mean(data)
+std = np.std(data, ddof=1)
+
+Create 7 equal-width intervals
+bins = np.linspace(min(data), max(data), 8)
+bin_width = bins[1] - bins[0]
+
+Generate theoretical normal distribution curve
+x = np.linspace(min(data), max(data), 500)
+y = n * bin_width * norm.pdf(x, mean, std)
+
+Plot histogram
+plt.figure(figsize=(10, 6))
+
+plt.hist(data, bins=bins, color='skyblue',
+edgecolor='black', alpha=0.7,
+label='Empirical frequency')
+
+Plot theoretical normal curve
+plt.plot(x, y, color='red', linewidth=2.5,
+label='Theoretical normal distribution')
+
+Graph formatting
+plt.title('Empirical Frequency Histogram and Theoretical Normal Distribution')
+plt.xlabel('Observation values')
+plt.ylabel('Frequency')
+plt.legend()
+plt.grid(axis='y', alpha=0.3)
+
+plt.tight_layout()
+plt.show()
+
+Display calculated parameters
+print("Sample size:", n)
+print("Sample mean:", round(mean, 4))
+print("Sample standard deviation:", round(std, 4))
+print("Number of intervals: 7")
+print("Interval width:", round(bin_width, 4))
